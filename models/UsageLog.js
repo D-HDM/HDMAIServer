@@ -10,7 +10,7 @@ const usageLogSchema = new mongoose.Schema(
     module: {
       type: String,
       required: true,
-      enum: ['chat', 'learn', 'completion'],
+      enum: ['chat', 'learn', 'completion', 'vision'],
       index: true,
     },
     provider: {

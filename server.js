@@ -22,8 +22,8 @@ app.use(cors({
 
 app.options('*', (req, res) => res.sendStatus(200));
 
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: `${config.maxUploadSizeMb}mb` }));
+app.use(express.urlencoded({ extended: true, limit: `${config.maxUploadSizeMb}mb` }));
 app.use(logger);
 
 app.get('/', (req, res) => {
