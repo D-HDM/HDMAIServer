@@ -8,6 +8,7 @@ router.use('/vision', require('./vision'));
 router.use('/execute', require('./execute'));
 router.use('/analyze', require('./analyze'));
 router.use('/image', require('./image'));
+router.use('/embedding', require('./embedding'));
 router.use('/learn/completion', require('./learnCompletion'));
 router.use('/learn', require('./learn'));
 router.use('/conversations', require('./conversations'));

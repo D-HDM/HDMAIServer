@@ -1,3 +1,7 @@
+// ====================================================================================================
+// HDM AI Server — Python AI Client
+// ====================================================================================================
+
 const axios = require('axios');
 const config = require('../config');
 
@@ -23,7 +27,10 @@ const pythonClient = {
   async post(endpoint, payload) {
     const url = this.getUrl();
     try {
-      const response = await axios.post(`${url}${endpoint}`, payload, { timeout: 60000 });
+      const response = await axios.post(`${url}${endpoint}`, payload, {
+        timeout: 60000,
+        headers: { 'X-Internal-Secret': config.internalApiSecret },
+      });
       return response.data;
     } catch (error) {
       console.error(`Python call failed [${endpoint}]:`, error.message);

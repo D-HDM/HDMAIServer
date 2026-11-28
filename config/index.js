@@ -16,7 +16,7 @@ const config = {
   clientUrl: process.env.CLIENT_URL || 'http://localhost:3000',
   adminUrl: process.env.ADMIN_URL || 'http://localhost:3001',
   pythonAiUrl: process.env.PYTHON_AI_URL || 'http://localhost:5002',
-pythonAiUrlBackup: process.env.PYTHON_AI_URL_BACKUP || '',
+  pythonAiUrlBackup: process.env.PYTHON_AI_URL_BACKUP || '',
 
   // CORS
   corsOrigins: (process.env.CORS_ORIGINS || 'http://localhost:3000,http://localhost:3001').split(','),
@@ -42,6 +42,16 @@ pythonAiUrlBackup: process.env.PYTHON_AI_URL_BACKUP || '',
 
   // Internal Service Auth
   internalApiSecret: process.env.INTERNAL_API_SECRET || 'dev-internal-secret',
+
+  // Embeddings (Voyage via Python)
+  embedding: {
+    enabled: process.env.EMBEDDING_ENABLED !== 'false',
+    dimensions: parseInt(process.env.EMBEDDING_DIMENSIONS) || 1024,
+    defaultModel: process.env.EMBEDDING_MODEL || 'voyage-3',
+    maxBatchSize: parseInt(process.env.EMBEDDING_MAX_BATCH) || 64,
+    indexName: process.env.EMBEDDING_INDEX_NAME || 'embedding_vector_index',
+    collectionName: process.env.EMBEDDING_COLLECTION || 'embeddings',
+  },
 
   // Rate Limiting
   rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS) || 60000,
